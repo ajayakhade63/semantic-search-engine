@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "How Banks Use AI to Catch Fraud",
+    "text": "Banks now use machine learning to spot unusual payments within seconds. The model learns what normal spending looks like for each customer and flags anything that does not fit, so staff can review it before money is lost."
+  },
+  {
+    "id": 2,
+    "title": "What Is a Neural Network?",
+    "text": "A neural network is a program made of layers of simple connected units. During training it compares its guesses with the right answers and adjusts its connections a little each time, until its predictions improve."
+  },
+  {
+    "id": 3,
+    "title": "How Language Models Write Text",
+    "text": "Language models learn patterns from huge amounts of writing. When given a prompt, they predict the next piece of text again and again, which lets them answer questions, summarise articles and draft emails."
+  },
+  {
+    "id": 4,
+    "title": "Teaching Computers to Recognise Images",
+    "text": "Computer vision systems learn from thousands of labelled pictures. Early layers detect edges and colours, while later layers combine them into shapes, faces and objects."
+  },
+  {
+    "id": 5,
+    "title": "Why Training Data Matters",
+    "text": "A machine learning model is only as good as the examples it learns from. If the data is biased, incomplete or wrongly labelled, the model will repeat those mistakes in its predictions."
+  },
+  {
+    "id": 6,
+    "title": "Choosing Your Next Laptop",
+    "text": "For everyday work, look for a fast solid state drive, enough memory and a battery that lasts all day. A bright screen and a comfortable keyboard often matter more than the most powerful processor."
+  },
+  {
+    "id": 7,
+    "title": "How Cloud Storage Works",
+    "text": "When you save a file to the cloud, it is copied to servers in a data centre. Several copies are kept on different machines, so your photos and documents survive even if one server fails."
+  },
+  {
+    "id": 8,
+    "title": "Keeping Your Online Accounts Safe",
+    "text": "Use a different password for every website and keep them in a password manager. Turn on two-step verification so that a stolen password alone is not enough for a hacker to get in."
+  },
+  {
+    "id": 9,
+    "title": "What Faster Mobile Networks Change",
+    "text": "Newer mobile networks carry more data with less delay. That makes video calls smoother, helps crowded stadiums stay connected and lets factories link many sensors without cables."
+  },
+  {
+    "id": 10,
+    "title": "A Beginner's Guide to Investing",
+    "text": "Investing means putting money into assets such as shares or funds so it can grow over many years. Spreading it across different companies lowers the damage if one of them performs badly."
+  },
+  {
+    "id": 11,
+    "title": "How to Build a Monthly Budget",
+    "text": "Start by writing down your income and every regular expense. Set aside money for rent, food and bills first, then decide how much to save before spending on extras."
+  },
+  {
+    "id": 12,
+    "title": "Why Interest Rates Affect Your Loan",
+    "text": "When a central bank raises interest rates, borrowing usually becomes more expensive. Home loan payments can go up, while people with savings accounts may earn a little more."
+  },
+  {
+    "id": 13,
+    "title": "Understanding Inflation",
+    "text": "Inflation is the general rise in prices over time. When it is high, the same amount of money buys fewer groceries, so savings lose value unless they earn enough interest to keep up."
+  },
+  {
+    "id": 14,
+    "title": "Coastal Towns Prepare for Stronger Storms",
+    "text": "Local governments along the coast are raising sea walls and planning evacuation routes. Residents are being asked to keep emergency supplies ready before the storm season begins."
+  },
+  {
+    "id": 15,
+    "title": "Leaders Meet to Discuss Climate Goals",
+    "text": "Representatives from many countries gathered to discuss cutting carbon emissions. Talks focused on clean energy targets and on how richer nations can support poorer ones."
+  },
+  {
+    "id": 16,
+    "title": "Voters Head to the Polls",
+    "text": "Polling stations opened early as citizens lined up to choose a new parliament. Jobs, schools and health care were the main issues in a closely fought election campaign."
+  },
+  {
+    "id": 17,
+    "title": "Aid Teams Reach Earthquake Survivors",
+    "text": "Rescue workers delivered food, water and tents to villages cut off by an earthquake. Engineers are clearing blocked roads so that ambulances can reach the injured."
+  },
+  {
+    "id": 18,
+    "title": "Robo-Advisers Manage Savings Automatically",
+    "text": "Robo-advisers use algorithms to choose investments based on a customer's goals and comfort with risk. They charge lower fees than most human advisers, but they offer less personal guidance."
+  },
+  {
+    "id": 19,
+    "title": "Can AI Predict the Stock Market?",
+    "text": "Trading firms feed news, prices and company reports into machine learning models to look for patterns. Markets change quickly, so a model that worked last year can lose money today."
+  },
+  {
+    "id": 20,
+    "title": "AI Chips Are Changing Computer Hardware",
+    "text": "Training large AI models needs processors that do many calculations at once. Chip makers are designing special hardware for this work, and smaller versions now run AI features directly on phones and laptops."
+  },
+  {
+    "id": 21,
+    "title": "Smartphones Get Smarter Assistants",
+    "text": "Phone makers are adding AI assistants that can summarise messages, edit photos and translate speech. Running the model on the device keeps more personal data private and works without an internet connection."
+  },
+  {
+    "id": 22,
+    "title": "Paying by Phone Replaces Cash",
+    "text": "Mobile payment apps let people send money and pay shops by scanning a code. Small businesses like the low cost, while banks are investing in stronger security to protect each transaction."
+  },
+  {
+    "id": 23,
+    "title": "Governments Debate New Rules for AI",
+    "text": "Lawmakers in several countries are discussing how to regulate artificial intelligence. Supporters want safety checks and clear labels on AI-generated content, while critics worry that strict laws will slow innovation."
+  },
+  {
+    "id": 24,
+    "title": "Trade Dispute Shakes Global Markets",
+    "text": "Share prices fell after two major economies announced new tariffs on each other's goods. Investors fear that higher import costs will push up prices and slow economic growth around the world."
+  }
+]

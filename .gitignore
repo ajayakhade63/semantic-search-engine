@@ -15,3 +15,6 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Generated files (recreated by src/embeddings.py)
+*.npy
