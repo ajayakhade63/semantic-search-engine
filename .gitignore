@@ -1,0 +1,17 @@
+# Virtual environment (large, can be recreated)
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
