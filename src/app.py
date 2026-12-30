@@ -1,9 +1,28 @@
 import os
+import time
 
 import requests
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+WAKE_UP_SECONDS = 60
+
+
+def call_api(method, path, **options):
+    """Call the API, and keep trying for a while if it is still waking up."""
+    deadline = time.monotonic() + WAKE_UP_SECONDS
+    while True:
+        try:
+            response = requests.request(method, f"{API_URL}{path}", timeout=30, **options)
+            if response.status_code not in (502, 503, 504):
+                response.raise_for_status()
+                return response.json()
+        except requests.ConnectionError:
+            pass
+        if time.monotonic() > deadline:
+            raise requests.ConnectionError("The API did not wake up in time")
+        time.sleep(2)
+
 
 st.set_page_config(page_title="Semantic Search", page_icon="🔎")
 st.title("🔎 Semantic Search")
@@ -18,9 +37,8 @@ try:
     if submitted and len(question.strip()) < 2:
         st.warning("Please type a question first.")
     elif submitted:
-        response = requests.post(f"{API_URL}/search", json={"question": question, "k": k}, timeout=30)
-        response.raise_for_status()
-        answer = response.json()
+        with st.spinner("Searching. The first search can take up to a minute if the app was asleep."):
+            answer = call_api("POST", "/search", json={"question": question, "k": k})
 
         if answer["cache"] == "HIT":
             st.success(
@@ -38,10 +56,11 @@ try:
                 for name, share in result["groups"].items():
                     st.progress(share, text=f"{name}: {share:.0%}")
 
-    stats = requests.get(f"{API_URL}/cache/stats", timeout=30).json()
+    with st.spinner("Waking up the search API..."):
+        stats = call_api("GET", "/cache/stats")
     st.sidebar.header("Cache")
     st.sidebar.metric("Hits", stats["hits"])
     st.sidebar.metric("Misses", stats["misses"])
     st.sidebar.metric("Hit rate", f"{stats['hit_rate']:.0%}")
 except requests.RequestException:
-    st.error("Can't reach the search API. Is the FastAPI server running?")
+    st.error("Can't reach the search API right now. Please try again in a minute.")
