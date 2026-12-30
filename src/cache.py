@@ -6,8 +6,9 @@ import numpy as np
 class SemanticCache:
     """Remembers past questions and reuses answers for similar ones."""
 
-    def __init__(self, threshold=0.8):
+    def __init__(self, threshold=0.8, max_size=500):
         self.threshold = threshold
+        self.max_size = max_size
         self.embeddings = []
         self.results = []
         self.hits = 0
@@ -28,6 +29,9 @@ class SemanticCache:
 
     def add(self, embedding, result):
         """Remember a question and its result."""
+        if len(self.embeddings) >= self.max_size:  # full: forget the oldest
+            self.embeddings.pop(0)
+            self.results.pop(0)
         self.embeddings.append(embedding)
         self.results.append(result)
 
@@ -38,15 +42,15 @@ class SemanticCache:
 
 
 if __name__ == "__main__":
-    from search import model, search
+    from search import embed, search
 
     cache = SemanticCache()
     for question in sys.argv[1:]:
-        embedding = model.encode([question], normalize_embeddings=True)[0]
+        embedding = embed(question)
         result, score = cache.lookup(embedding)
         label = "HIT " if result else "MISS"
         if result is None:
-            result = search(question)
+            result = search(embedding)
             cache.add(embedding, result)
         print(f"{label} {score:.2f}  {question}  ->  {result[0][1]['title']}")
     print(cache.stats())

@@ -17,15 +17,19 @@ index = faiss.IndexFlatIP(embeddings.shape[1])
 index.add(embeddings)
 
 
-def search(question, k=3):
+def embed(question):
+    """Turn a question into 384 numbers."""
+    return model.encode([question], normalize_embeddings=True)[0]
+
+
+def search(question_embedding, k=3):
     """Return the k articles closest in meaning to the question."""
-    question_embedding = model.encode([question], normalize_embeddings=True)
-    scores, positions = index.search(question_embedding, k)
+    scores, positions = index.search(question_embedding.reshape(1, -1), k)
     return [(float(s), documents[p]) for s, p in zip(scores[0], positions[0])]
 
 
 if __name__ == "__main__":
     for question in sys.argv[1:]:
         print("Question:", question)
-        for score, doc in search(question):
+        for score, doc in search(embed(question)):
             print(f"  {score:.2f}  {doc['title']}")
