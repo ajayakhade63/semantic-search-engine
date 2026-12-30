@@ -2,6 +2,8 @@
 
 Search a small set of articles by **meaning**, not just by matching words. The app finds the closest articles, shows how strongly each one belongs to every topic, and reuses earlier answers when a new question means nearly the same thing.
 
+**[Try the live app](https://web-production-19ad5590.up.railway.app)** (the first visit can take up to a minute if the app is asleep)
+
 ![The app reusing a saved answer for a reworded question](docs/screenshot.png)
 
 ## What it does
@@ -59,6 +61,10 @@ Then, in a second window:
 ```
 .\.venv\Scripts\python.exe -m streamlit run src\app.py
 ```
+
+## Deployment
+
+The app runs on Railway as two services built from the same Dockerfile. `web` has the public link, and `api` can only be reached over the private network. Merging into `main` deploys the new version automatically.
 
 ## API
 
